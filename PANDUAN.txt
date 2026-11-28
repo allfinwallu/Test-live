@@ -48,4 +48,17 @@ CATATAN PENTING
 - Siapa pun yang tahu alamatnya bisa membuka game-nya. Jangan sebar alamat itu bila tidak mau.
 - Mengubah efek per koin: Environment > TIERS_JSON, contoh:
   [{"min":1,"effect":"petals"},{"min":20,"effect":"hand"},{"min":50,"effect":"bombs"}]
-  Efek yang tersedia: petals, boost, hand, bombs, moon, quake, king.
+  Efek yang tersedia: bombs, hand, handf, rocks, moon, quake, king, petals, boost.
+
+EFEK GIFT SAAT INI (total koin = harga gift x jumlah)
+   1-9 koin    bombs  hujan bom, karakter yang terkena bom MATI (balik ke checkpoint)
+   10-19       hand   tangan mendorong MUNDUR
+   20-49       handf  tangan raksasa mendorong MAJU
+   50-99       rocks  batu berdatangan dari depan selama 20 detik (terkena = terlempar mundur)
+   100-299     moon   gravitasi bulan + gempa (12 detik)
+   300+        king   SEMUA efek berurutan
+   Uji tanpa TikTok: buka game dengan #fxtest di akhir alamat, tekan tombol 1-9; atau buka
+   https://alamatmu.onrender.com/fx?effect=rocks (nama efek: bombs, hand, handf, rocks, moon, king).
+   SUARA: tiap gift berbunyi (denting + suara efek, fanfare untuk 300+). Pojok kiri bawah tampil 🔊;
+   bila 🔇, ketuk layar iPad sekali. Volume diatur di game: konstanta SND_VOL (1.0 = normal).
+   Catatan: bila di Render ada Environment TIERS_JSON lama, hapus agar urutan efek baru dipakai.
