@@ -11,11 +11,18 @@ const { WebSocketServer } = require('ws');
 
 const PORT = process.env.PORT || 8787;
 const USER = (process.env.TIKTOK_USERNAME || '').replace(/^@/, '').trim();
+/* Efek per jumlah koin (total koin = harga gift x jumlah):
+     1-9     bombs  hujan bom, kena bom = karakter MATI
+     10-19   hand   tangan dorong MUNDUR
+     20-49   handf  tangan raksasa dorong MAJU
+     50-99   rocks  batu berdatangan dari depan 20 detik
+     100-299 moon   gravitasi bulan + gempa
+     300+    king   SEMUA efek berurutan */
 const TIERS = process.env.TIERS_JSON ? JSON.parse(process.env.TIERS_JSON) : [
-  { min: 1, effect: 'petals' }, { min: 10, effect: 'boost' }, { min: 20, effect: 'hand' },
-  { min: 50, effect: 'bombs' }, { min: 100, effect: 'moon' }, { min: 300, effect: 'king' }
+  { min: 1, effect: 'bombs' }, { min: 10, effect: 'hand' }, { min: 20, effect: 'handf' },
+  { min: 50, effect: 'rocks' }, { min: 100, effect: 'moon' }, { min: 300, effect: 'king' }
 ];
-const BY_NAME = { Rose: 'petals' };
+const BY_NAME = {};   /* kosong: efek ditentukan murni oleh jumlah koin (dulu Rose selalu 'petals') */
 
 /* ---- muat game dari potongan part-1.bin, part-2.bin, ... (supaya muat diunggah lewat browser) ---- */
 const parts = fs.readdirSync(__dirname).filter((f) => /^part-\d+\.bin$/.test(f))
