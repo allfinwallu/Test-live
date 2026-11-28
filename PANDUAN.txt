@@ -1,0 +1,51 @@
+PANDUAN SERVER ONLINE (semua dari iPad, tanpa PC)
+=================================================
+Garis besar: file-file di folder ini diunggah ke GitHub, lalu GitHub itu dipasang di hosting
+gratis (Render). Hasilnya sebuah alamat web (https://nama-kamu.onrender.com). Alamat itu dibuka
+di Safari iPad: game langsung main + otomatis menerima efek gift dari live kamu.
+(Nama menu di situs-situs ini bisa berubah; ikuti yang paling mirip.)
+
+A. EKSTRAK
+   Di iPad, buka wano-allwa-online.zip lewat app Files (ketuk file zip -> terbuat folder).
+
+B. UNGGAH KE GITHUB  (github.com, daftar gratis)
+   1. Daftar/masuk di github.com lewat Safari.
+   2. Buat repository baru: tombol "+" > New repository. Nama bebas, mis. wano-live.
+      Pilih Public. Klik Create repository.
+   3. Di halaman repo klik "uploading an existing file" (atau Add file > Upload files).
+   4. Pilih file dari folder hasil ekstrak (JANGAN file .zip dan JANGAN wano-allwa.html):
+      server.js, package.json, dan part-1.bin sampai part-10.bin (total 12 file)
+      (PANDUAN.txt boleh tidak diunggah). Tunggu upload selesai (tiap file ~5 MB; kalau gagal, unggah 4-5 file per batch dan Commit tiap batch).
+   5. Klik Commit changes.
+
+C. PASANG DI RENDER  (render.com, daftar gratis, bisa pakai akun GitHub)
+   1. New + > Web Service > hubungkan GitHub > pilih repo tadi.
+   2. Isi:  Runtime = Node
+            Build Command = npm install
+            Start Command = npm start
+            Instance Type = Free
+   3. TAHAP TES DULU: jangan isi apa-apa lagi, klik Deploy. Tunggu sampai "Live" (beberapa menit).
+   4. Buka alamat https://....onrender.com di Safari iPad, tekan Mulai.
+      Pojok kiri bawah harus "TikTok: tersambung". Dalam mode DEMO, gift palsu masuk tiap 8 detik
+      sehingga efek (tangan, bom, dll) muncul sendiri.
+
+D. SAMBUNGKAN KE LIVE
+   1. Di Render buka service > Environment > Add Environment Variable:
+        Key   = TIKTOK_USERNAME
+        Value = username TikTok kamu (tanpa @)
+      Simpan; Render otomatis memasang ulang.
+   2. Mulai LIVE di TikTok (harus sedang LIVE agar bisa tersambung).
+   3. Buka alamat Render di Safari. Siarkan layar iPad lewat mode siaran layar/game TikTok.
+   4. Di Render > Logs akan terlihat baris "[gift] ..." tiap ada gift.
+
+CATATAN PENTING
+- Paket gratis Render "tidur" bila 15 menit tidak ada kunjungan. Buka alamat 2-3 menit sebelum
+  LIVE (pemuatan pertama bisa ~1 menit). Supaya tidak tidur, bisa pakai layanan ping gratis
+  (mis. UptimeRobot) ke  https://alamatmu.onrender.com/health  tiap 5 menit.
+- TikTok kadang membatasi koneksi dari server hosting. Jika log menampilkan "gagal sambung"
+  padahal sedang LIVE, bisa karena itu atau perlu kunci API (lihat dokumentasi
+  tiktok-live-connector); kunci diisi di Environment dengan nama EULER_API_KEY.
+- Siapa pun yang tahu alamatnya bisa membuka game-nya. Jangan sebar alamat itu bila tidak mau.
+- Mengubah efek per koin: Environment > TIERS_JSON, contoh:
+  [{"min":1,"effect":"petals"},{"min":20,"effect":"hand"},{"min":50,"effect":"bombs"}]
+  Efek yang tersedia: petals, boost, hand, bombs, moon, quake, king.
