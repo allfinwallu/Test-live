@@ -62,3 +62,10 @@ EFEK GIFT SAAT INI (total koin = harga gift x jumlah)
    SUARA: tiap gift berbunyi (denting + suara efek, fanfare untuk 300+). Pojok kiri bawah tampil 🔊;
    bila 🔇, ketuk layar iPad sekali. Volume diatur di game: konstanta SND_VOL (1.0 = normal).
    Catatan: bila di Render ada Environment TIERS_JSON lama, hapus agar urutan efek baru dipakai.
+
+PANEL TES DI ATAS LAYAR (tanpa gift palsu)
+   Buka game dengan #fxtest di akhir alamat:  https://alamatmu.onrender.com/#fxtest
+   Di bagian atas layar muncul deretan tombol kecil: 💣 bom, ◀🖐 tangan mundur, 🖐▶ tangan maju,
+   🪨 batu, 🌙 bulan+gempa, 👑 semua, 🌹 kelopak, 💨 turbo, 🌋 gempa. Ketuk untuk melihat efeknya
+   (setelah menekan Mulai). Tombol ✕ menyembunyikan panel. Tanpa #fxtest panel TIDAK muncul,
+   jadi saat LIVE gunakan alamat biasa supaya siaran bersih.
